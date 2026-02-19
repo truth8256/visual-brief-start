@@ -1,0 +1,212 @@
+/* ============================================================
+   layout-16x9.css — 1920×1080 슬라이드 레이아웃 + CSS Scale
+   ============================================================ */
+
+/* ── 뷰포트 래퍼: 브라우저 창 전체를 채움 ── */
+.slide-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+
+/* ── 슬라이드 컨테이너: 항상 1920×1080 ── */
+/* JS에서 transform: scale() 적용 */
+.slide-container {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  overflow: hidden;
+  background: var(--slide-bg, var(--bg-primary));
+}
+
+/* ── 개별 슬라이드 ── */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+  background: var(--slide-bg, var(--bg-primary));
+}
+
+.slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── 슬라이드 내부 영역 ── */
+.slide-header {
+  flex-shrink: 0;
+  padding: 52px 80px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  padding: 32px 80px 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.slide-footer {
+  flex-shrink: 0;
+  padding: 0 80px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ── 헤더 타이틀 강조선 ── */
+.slide-title-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slide-title-bar::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 5px;
+  background: var(--header-accent, var(--accent-blue));
+  border-radius: 3px;
+}
+
+/* ── 배지 (슬라이드 번호, 카테고리) ── */
+.slide-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-accent);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── 출처 텍스트 ── */
+.slide-source-text {
+  font-size: 22px;
+  color: var(--text-secondary);
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* ── 워터마크 ── */
+.slide-watermark {
+  opacity: 0.35;
+  height: 36px;
+  width: auto;
+}
+
+/* ── 블랙아웃 오버레이 ── */
+.slide-blackout {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.slide-blackout.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── 동결(freeze) 오버레이 ── */
+.slide-freeze-indicator {
+  position: absolute;
+  top: 32px;
+  right: 80px;
+  padding: 10px 24px;
+  background: rgba(255, 123, 114, 0.15);
+  border: 1px solid rgba(255, 123, 114, 0.4);
+  border-radius: var(--radius-full);
+  font-size: 20px;
+  font-weight: 600;
+  color: #ff7b72;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 50;
+}
+.slide-freeze-indicator.is-active { opacity: 1; }
+
+/* ── HUD: 슬라이드 번호 ── */
+.slide-hud {
+  position: fixed;
+  bottom: 20px;
+  right: 28px;
+  font-size: 18px;
+  color: rgba(139, 148, 158, 0.6);
+  font-family: 'Roboto Mono', monospace;
+  z-index: 90;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── 그리드 헬퍼 (개발용) ── */
+.layout-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+}
+.layout-three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+}
+.layout-sidebar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  width: 100%;
+}
+
+/* ── 카드 ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+.card-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── 구분선 ── */
+.divider {
+  height: 1px;
+  background: var(--border-default);
+  flex-shrink: 0;
+}
+.divider-v {
+  width: 1px;
+  background: var(--border-default);
+  flex-shrink: 0;
+  align-self: stretch;
+}

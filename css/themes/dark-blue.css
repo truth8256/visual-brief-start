@@ -1,0 +1,33 @@
+/* ============================================================
+   themes/dark-blue.css — 기본 다크 블루 테마 (GitHub Dark 계열)
+   ============================================================ */
+
+[data-theme="dark-blue"],
+.theme-dark-blue {
+  --bg-primary:    #0d1117;
+  --bg-card:       #161b22;
+  --bg-elevated:   #1c2128;
+  --text-primary:  #f0f6fc;
+  --text-secondary:#8b949e;
+  --text-accent:   #58a6ff;
+  --border-default:#30363d;
+  --accent-blue:   #58a6ff;
+
+  /* 슬라이드 배경 그라데이션 */
+  --slide-bg: linear-gradient(135deg, #0d1117 0%, #0f1923 60%, #0d1117 100%);
+
+  /* 헤더 강조선 색상 */
+  --header-accent: #58a6ff;
+
+  /* 차트 그리드 색상 */
+  --chart-grid: rgba(48, 54, 61, 0.6);
+  --chart-axis-label: #8b949e;
+}
+
+/* 기본 적용 (data-theme 없을 때) */
+:root {
+  --slide-bg: linear-gradient(135deg, #0d1117 0%, #0f1923 60%, #0d1117 100%);
+  --header-accent: #58a6ff;
+  --chart-grid: rgba(48, 54, 61, 0.6);
+  --chart-axis-label: #8b949e;
+}
