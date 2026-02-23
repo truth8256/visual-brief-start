@@ -25,12 +25,22 @@ const ChartUtils = (() => {
   }
 
   /**
-   * 슬라이드 전환 시 모든 차트 resize
+   * 데이터 유효성 검증 (강제 규칙: 항목 5개 이하, 시리즈 3개 이하)
+   */
+  function validateData(arr, limit) {
+    if (!Array.isArray(arr)) return arr;
+    if (arr.length > limit) {
+      console.warn(`[ChartUtils] 차트 데이터 렌더링 초과 제한: 최대 ${limit}개까지만 허용되며 초과분은 무시됩니다. (입력: ${arr.length}개)`);
+      return arr.slice(0, limit);
+    }
+    return arr;
+  }
+
+  /**
+   * 슬라이드 전환 시 모든 차트 resize (비활성화)
    */
   function resizeAll() {
-    registry.forEach(chart => {
-      if (!chart.isDisposed()) chart.resize();
-    });
+    // ECharts 반응형 동작 차단 및 크기 고정 원칙을 위해 아무것도 하지 않음
   }
 
   /**
@@ -55,22 +65,22 @@ const ChartUtils = (() => {
 
   /* ── 공통 텍스트 스타일 ── */
   const TEXT_STYLE = {
-    fontFamily: "'Roboto Mono', 'Pretendard Variable', sans-serif",
-    color: '#8b949e',
-    fontSize: 20,
+    fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
+    color: '#6b7280',
+    fontSize: 28, // 28px (최소) 이상으로 상향
   };
 
   const LABEL_STYLE = {
-    fontFamily: "'Roboto Mono', 'Pretendard Variable', sans-serif",
+    fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
     fontWeight: '600',
-    fontSize: 22,
+    fontSize: 32, // 차트 라벨 최소 32px
   };
 
   const TITLE_STYLE = {
     fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
     fontWeight: '700',
-    fontSize: 28,
-    color: '#f0f6fc',
+    fontSize: 48,
+    color: '#111827',
   };
 
   /* ── 공통 그리드 옵션 ── */
@@ -82,10 +92,10 @@ const ChartUtils = (() => {
   function tooltipOption(formatter) {
     return {
       trigger: 'item',
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
+      backgroundColor: 'rgba(255, 255, 255, 0.95)',
+      borderColor: '#d1d5db',
       borderWidth: 1,
-      textStyle: { color: '#f0f6fc', fontSize: 20, fontFamily: "'Pretendard Variable', sans-serif" },
+      textStyle: { color: '#111827', fontSize: 32, fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif" },
       formatter,
     };
   }
@@ -108,16 +118,16 @@ const ChartUtils = (() => {
         type: 'text',
         style: {
           text,
-          fill: '#484f58',
-          fontSize: 18,
-          fontFamily: "'Roboto Mono', monospace",
+          fill: '#6b7280',
+          fontSize: 28, // 출처 텍스트 최소 28px 기준
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
         },
       }],
     };
   }
 
   return {
-    init, resizeAll, dispose, disposeAll,
+    init, resizeAll, dispose, disposeAll, validateData,
     TEXT_STYLE, LABEL_STYLE, TITLE_STYLE,
     gridOption, tooltipOption, ANIMATION_DEFAULTS, sourceGraphic,
   };

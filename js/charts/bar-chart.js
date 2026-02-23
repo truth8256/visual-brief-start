@@ -15,7 +15,8 @@ const BarChart = (() => {
    */
   function renderHorizontal(containerId, data) {
     const chart = ChartUtils.init(containerId);
-    const items = [...data.items].sort((a, b) => b.value - a.value);
+    const validItems = ChartUtils.validateData(data.items || [], 5);
+    const items = [...validItems]; // 입력된 데이터 순서 그대로 유지
     const colors = ColorMap.mapColors(items);
     const maxVal = data.maxValue || Math.ceil(Math.max(...items.map(i => i.value)) * 1.15);
     const unit = data.unit || '%';
@@ -24,7 +25,7 @@ const BarChart = (() => {
       ...ChartUtils.ANIMATION_DEFAULTS,
       animationDelay: idx => idx * 150,
 
-      grid: { top: 20, right: 180, bottom: 20, left: 280 },
+      grid: { top: 40, right: 260, bottom: 40, left: 340 },
 
       xAxis: {
         type: 'value',
@@ -34,7 +35,7 @@ const BarChart = (() => {
         axisLabel: { show: false },
         splitLine: {
           show: true,
-          lineStyle: { color: 'rgba(48,54,61,0.5)', type: 'dashed', width: 1 },
+          lineStyle: { color: '#e5e7eb', type: 'dashed', width: 1 },
         },
       },
 
@@ -46,9 +47,9 @@ const BarChart = (() => {
         axisTick: { show: false },
         axisLabel: {
           ...ChartUtils.TEXT_STYLE,
-          color: '#f0f6fc',
-          fontSize: 26,
-          fontFamily: "'Pretendard Variable', sans-serif",
+          color: '#111827',
+          fontSize: 32,
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           fontWeight: '600',
           margin: 20,
         },
@@ -69,8 +70,8 @@ const BarChart = (() => {
           show: true,
           position: 'right',
           ...ChartUtils.LABEL_STYLE,
-          color: '#f0f6fc',
-          fontSize: 28,
+          color: '#111827',
+          fontSize: 32,
           formatter: params => `${params.value.toFixed(1)}${unit}`,
           distance: 12,
         },
@@ -91,25 +92,25 @@ const BarChart = (() => {
    */
   function renderVertical(containerId, data) {
     const chart = ChartUtils.init(containerId);
-    const items = data.items;
+    const items = ChartUtils.validateData(data.items || [], 5);
     const colors = ColorMap.mapColors(items);
     const unit = data.unit || '%';
 
     const option = {
       ...ChartUtils.ANIMATION_DEFAULTS,
 
-      grid: { top: 60, right: 40, bottom: 80, left: 60 },
+      grid: { top: 80, right: 80, bottom: 100, left: 80 },
 
       xAxis: {
         type: 'category',
         data: items.map(i => i.label),
-        axisLine: { lineStyle: { color: 'rgba(48,54,61,0.5)' } },
+        axisLine: { lineStyle: { color: '#d1d5db' } },
         axisTick: { show: false },
         axisLabel: {
           ...ChartUtils.TEXT_STYLE,
-          color: '#f0f6fc',
-          fontSize: 22,
-          fontFamily: "'Pretendard Variable', sans-serif",
+          color: '#111827',
+          fontSize: 32,
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           interval: 0,
         },
       },
@@ -120,7 +121,7 @@ const BarChart = (() => {
         axisTick: { show: false },
         axisLabel: { ...ChartUtils.TEXT_STYLE, fontSize: 18 },
         splitLine: {
-          lineStyle: { color: 'rgba(48,54,61,0.5)', type: 'dashed' },
+          lineStyle: { color: '#e5e7eb', type: 'dashed' },
         },
       },
 
@@ -138,8 +139,8 @@ const BarChart = (() => {
           show: true,
           position: 'top',
           ...ChartUtils.LABEL_STYLE,
-          color: '#f0f6fc',
-          fontSize: 24,
+          color: '#111827',
+          fontSize: 32,
           formatter: params => `${params.value.toFixed(1)}${unit}`,
         },
         emphasis: { disabled: true },

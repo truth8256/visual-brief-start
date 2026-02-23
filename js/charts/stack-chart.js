@@ -19,10 +19,11 @@ const StackChart = (() => {
    */
   function render(containerId, data) {
     const chart = ChartUtils.init(containerId);
-    const unit  = data.unit || '%';
+    const unit = data.unit || '%';
     const isHorizontal = (data.orientation || 'horizontal') === 'horizontal';
 
-    const seriesList = data.series.map((s, i) => {
+    const validSeries = ChartUtils.validateData(data.series || [], 3);
+    const seriesList = validSeries.map((s, i) => {
       const color = s.color || ColorMap.VIZ_PALETTE[i % ColorMap.VIZ_PALETTE.length];
       return {
         name: s.name,
@@ -34,7 +35,7 @@ const StackChart = (() => {
           show: true,
           position: 'inside',
           ...ChartUtils.LABEL_STYLE,
-          fontSize: 20,
+          fontSize: 32,
           color: '#fff',
           formatter: params => params.value >= 6 ? `${params.value.toFixed(1)}${unit}` : '',
         },
@@ -48,9 +49,9 @@ const StackChart = (() => {
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: {
-        color: '#f0f6fc',
-        fontSize: 24,
-        fontFamily: "'Pretendard Variable', sans-serif",
+        color: '#111827',
+        fontSize: 32,
+        fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
         fontWeight: '600',
       },
     };
@@ -61,13 +62,13 @@ const StackChart = (() => {
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: {
-        color: '#8b949e',
-        fontSize: 18,
-        fontFamily: "'Roboto Mono', monospace",
+        color: '#6b7280',
+        fontSize: 32,
+        fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
         formatter: v => `${v}${unit}`,
       },
       splitLine: {
-        lineStyle: { color: 'rgba(48,54,61,0.4)', type: 'dashed' },
+        lineStyle: { color: '#e5e7eb', type: 'dashed' },
       },
     };
 
@@ -78,16 +79,16 @@ const StackChart = (() => {
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
-        backgroundColor: '#161b22',
-        borderColor: '#30363d',
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderColor: '#d1d5db',
         borderWidth: 1,
-        textStyle: { color: '#f0f6fc', fontSize: 20, fontFamily: "'Pretendard Variable', sans-serif" },
+        textStyle: { color: '#111827', fontSize: 32, fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif" },
         formatter: params => {
-          const header = `<div style="margin-bottom:8px;color:#8b949e">${params[0].axisValue}</div>`;
+          const header = `<div style="margin-bottom:8px;color:#6b7280">${params[0].axisValue}</div>`;
           const rows = params.map(p =>
             `<div style="display:flex;justify-content:space-between;gap:24px">
               <span>${p.marker}${p.seriesName}</span>
-              <b style="font-family:Roboto Mono">${p.value?.toFixed(1)}${unit}</b>
+              <b style="font-family:'Pretendard Variable', sans-serif">${p.value?.toFixed(1)}${unit}</b>
             </div>`
           ).join('');
           return header + rows;
@@ -100,12 +101,12 @@ const StackChart = (() => {
         itemWidth: 12,
         itemHeight: 12,
         itemGap: 28,
-        textStyle: { color: '#f0f6fc', fontSize: 21, fontFamily: "'Pretendard Variable', sans-serif" },
+        textStyle: { color: '#111827', fontSize: 32, fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif" },
       },
 
       grid: isHorizontal
-        ? { top: 20, right: 60, bottom: 80, left: 100 }
-        : { top: 20, right: 40, bottom: 80, left: 80 },
+        ? { top: 40, right: 80, bottom: 80, left: 280 }
+        : { top: 60, right: 80, bottom: 100, left: 100 },
 
       xAxis: isHorizontal ? valueAxis : { ...categoryAxis, axisTick: { show: false } },
       yAxis: isHorizontal ? { ...categoryAxis, inverse: true } : valueAxis,

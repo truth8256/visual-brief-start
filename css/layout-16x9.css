@@ -46,7 +46,7 @@
 /* ── 슬라이드 내부 영역 ── */
 .slide-header {
   flex-shrink: 0;
-  padding: 52px 80px 0;
+  padding: 100px 160px 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -56,19 +56,23 @@
 .slide-body {
   flex: 1;
   min-height: 0;
-  padding: 32px 80px 0;
+  padding: 60px 160px 160px;
+  /* 기존 100px -> 160px으로 하단 여백 확보 */
   display: flex;
   align-items: stretch;
+  justify-content: center;
 }
 
+/* 더 이상 사용하지 않는 푸터(source 텍스트 영역 삭제했음)
 .slide-footer {
   flex-shrink: 0;
-  padding: 0 80px 40px;
+  padding: 0 160px 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
+*/
 
 /* ── 헤더 타이틀 강조선 ── */
 .slide-title-bar {
@@ -105,7 +109,7 @@
 .slide-source-text {
   font-size: 22px;
   color: var(--text-secondary);
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
 }
 
 /* ── 워터마크 ── */
@@ -125,6 +129,7 @@
   pointer-events: none;
   transition: opacity 300ms ease;
 }
+
 .slide-blackout.is-active {
   opacity: 1;
   pointer-events: auto;
@@ -148,7 +153,10 @@
   transition: opacity 200ms ease;
   z-index: 50;
 }
-.slide-freeze-indicator.is-active { opacity: 1; }
+
+.slide-freeze-indicator.is-active {
+  opacity: 1;
+}
 
 /* ── HUD: 슬라이드 번호 ── */
 .slide-hud {
@@ -157,7 +165,7 @@
   right: 28px;
   font-size: 18px;
   color: rgba(139, 148, 158, 0.6);
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
   z-index: 90;
   pointer-events: none;
   user-select: none;
@@ -170,12 +178,14 @@
   gap: 40px;
   width: 100%;
 }
+
 .layout-three-col {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 40px;
   width: 100%;
 }
+
 .layout-sidebar {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -190,6 +200,7 @@
   border-radius: var(--radius-md);
   padding: var(--space-md);
 }
+
 .card-elevated {
   background: var(--bg-elevated);
   border: 1px solid var(--border-default);
@@ -204,6 +215,7 @@
   background: var(--border-default);
   flex-shrink: 0;
 }
+
 .divider-v {
   width: 1px;
   background: var(--border-default);

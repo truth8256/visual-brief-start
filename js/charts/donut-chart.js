@@ -16,14 +16,14 @@ const DonutChart = (() => {
    */
   function render(containerId, data) {
     const chart = ChartUtils.init(containerId);
-    const items = data.items;
+    const items = ChartUtils.validateData(data.items || [], 5);
     const colors = ColorMap.mapColors(items);
     const unit = data.unit || '%';
 
     // 중앙 텍스트: 최대값 항목
     const topItem = [...items].sort((a, b) => b.value - a.value)[0];
     const centerLabel = data.centerLabel || `${topItem.value.toFixed(1)}${unit}`;
-    const centerSub   = data.centerSub   || topItem.label;
+    const centerSub = data.centerSub || topItem.label;
 
     const seriesData = items.map((item, i) => ({
       name: item.label,
@@ -50,14 +50,14 @@ const DonutChart = (() => {
         itemHeight: 14,
         itemGap: 24,
         textStyle: {
-          color: '#f0f6fc',
-          fontSize: 22,
-          fontFamily: "'Pretendard Variable', sans-serif",
+          color: '#111827',
+          fontSize: 32,
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           rich: {
             value: {
-              color: '#8b949e',
-              fontSize: 20,
-              fontFamily: "'Roboto Mono', monospace",
+              color: '#6b7280',
+              fontSize: 32,
+              fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
               padding: [0, 0, 0, 12],
             },
           },
@@ -76,10 +76,10 @@ const DonutChart = (() => {
           style: {
             text: centerLabel,
             textAlign: 'center',
-            fill: '#f0f6fc',
+            fill: '#111827',
             fontSize: 72,
             fontWeight: '700',
-            fontFamily: "'Roboto Mono', monospace",
+            fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           },
         },
         {
@@ -89,9 +89,9 @@ const DonutChart = (() => {
           style: {
             text: centerSub,
             textAlign: 'center',
-            fill: '#8b949e',
-            fontSize: 24,
-            fontFamily: "'Pretendard Variable', sans-serif",
+            fill: '#6b7280',
+            fontSize: 32,
+            fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           },
         },
       ],
@@ -102,7 +102,7 @@ const DonutChart = (() => {
         center: ['38%', '50%'],
         avoidLabelOverlap: true,
         padAngle: 2,
-        itemStyle: { borderRadius: 6, borderColor: '#0d1117', borderWidth: 3 },
+        itemStyle: { borderRadius: 6, borderColor: '#F4F5F7', borderWidth: 3 },
         label: { show: false },
         labelLine: { show: false },
         emphasis: {

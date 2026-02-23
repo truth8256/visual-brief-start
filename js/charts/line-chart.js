@@ -16,27 +16,19 @@ const LineChart = (() => {
    */
   function render(containerId, data) {
     const chart = ChartUtils.init(containerId);
-    const unit  = data.unit || '%';
+    const unit = data.unit || '%';
 
-    const seriesList = data.series.map((s, i) => {
+    const validSeries = ChartUtils.validateData(data.series || [], 3);
+    const seriesList = validSeries.map((s, i) => {
       const color = s.color || ColorMap.VIZ_PALETTE[i % ColorMap.VIZ_PALETTE.length];
       return {
         name: s.name,
         type: 'line',
-        smooth: true,
+        smooth: false,
         symbol: 'circle',
         symbolSize: 10,
         lineStyle: { color, width: 4 },
         itemStyle: { color },
-        areaStyle: {
-          color: {
-            type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-            colorStops: [
-              { offset: 0, color: ColorMap.withAlpha(color, 0.3) },
-              { offset: 1, color: ColorMap.withAlpha(color, 0.02) },
-            ],
-          },
-        },
         emphasis: {
           focus: 'series',
           lineStyle: { width: 5 },
@@ -49,28 +41,28 @@ const LineChart = (() => {
 
     const option = {
       animation: true,
-      animationDuration: 1800,
+      animationDuration: 900,
       animationEasing: 'cubicOut',
 
       tooltip: {
         trigger: 'axis',
-        backgroundColor: '#161b22',
-        borderColor: '#30363d',
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderColor: '#d1d5db',
         borderWidth: 1,
-        textStyle: { color: '#f0f6fc', fontSize: 20, fontFamily: "'Pretendard Variable', sans-serif" },
+        textStyle: { color: '#111827', fontSize: 32, fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif" },
         formatter: params => {
-          const header = `<div style="margin-bottom:8px;color:#8b949e">${params[0].axisValue}</div>`;
+          const header = `<div style="margin-bottom:8px;color:#6b7280">${params[0].axisValue}</div>`;
           const rows = params.map(p =>
             `<div style="display:flex;justify-content:space-between;gap:24px">
               <span>${p.marker}${p.seriesName}</span>
-              <b style="font-family:Roboto Mono">${p.value !== null ? p.value.toFixed(1) + unit : '–'}</b>
+              <b style="font-family:'Pretendard Variable', sans-serif">${p.value !== null ? p.value.toFixed(1) + unit : '–'}</b>
             </div>`
           ).join('');
           return header + rows;
         },
         axisPointer: {
           type: 'line',
-          lineStyle: { color: 'rgba(88,166,255,0.4)', type: 'dashed', width: 1 },
+          lineStyle: { color: 'rgba(37,99,235,0.4)', type: 'dashed', width: 1 },
         },
       },
 
@@ -80,21 +72,21 @@ const LineChart = (() => {
         itemWidth: 12,
         itemHeight: 12,
         itemGap: 32,
-        textStyle: { color: '#f0f6fc', fontSize: 22, fontFamily: "'Pretendard Variable', sans-serif" },
+        textStyle: { color: '#111827', fontSize: 32, fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif" },
       },
 
-      grid: { top: 40, right: 40, bottom: 80, left: 80 },
+      grid: { top: 60, right: 80, bottom: 160, left: 100 },
 
       xAxis: {
         type: 'category',
         data: data.dates,
-        boundaryGap: false,
-        axisLine: { lineStyle: { color: 'rgba(48,54,61,0.6)' } },
+        boundaryGap: true,
+        axisLine: { lineStyle: { color: '#d1d5db' } },
         axisTick: { show: false },
         axisLabel: {
-          color: '#8b949e',
-          fontSize: 19,
-          fontFamily: "'Roboto Mono', monospace",
+          color: '#6b7280',
+          fontSize: 32,
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           margin: 16,
           interval: Math.max(0, Math.floor(data.dates.length / 8) - 1),
         },
@@ -107,13 +99,13 @@ const LineChart = (() => {
         axisLine: { show: false },
         axisTick: { show: false },
         axisLabel: {
-          color: '#8b949e',
-          fontSize: 18,
-          fontFamily: "'Roboto Mono', monospace",
+          color: '#6b7280',
+          fontSize: 32,
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
           formatter: v => `${v}${unit}`,
         },
         splitLine: {
-          lineStyle: { color: 'rgba(48,54,61,0.5)', type: 'dashed', width: 1 },
+          lineStyle: { color: '#e5e7eb', type: 'dashed', width: 1 },
         },
       },
 

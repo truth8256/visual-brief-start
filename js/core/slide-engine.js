@@ -6,11 +6,11 @@
 const SlideEngine = (() => {
 
   /* ── 상태 ── */
-  let _slides      = [];
-  let _current     = 0;
-  let _frozen      = false;
-  let _blackout    = false;
-  let _chartCache  = {};          // id → echarts instance
+  let _slides = [];
+  let _current = 0;
+  let _frozen = false;
+  let _blackout = false;
+  let _chartCache = {};          // id → echarts instance
 
   /* ── DOM 참조 ── */
   let _container, _hud, _blackoutEl, _freezeIndicator;
@@ -19,9 +19,9 @@ const SlideEngine = (() => {
      초기화
   ───────────────────────────────────────── */
   function init(config) {
-    _container       = document.getElementById('slide-container');
-    _hud             = document.getElementById('slide-hud');
-    _blackoutEl      = document.getElementById('slide-blackout');
+    _container = document.getElementById('slide-container');
+    _hud = document.getElementById('slide-hud');
+    _blackoutEl = document.getElementById('slide-blackout');
     _freezeIndicator = document.getElementById('slide-freeze-indicator');
 
     if (!_container) { console.error('[SlideEngine] #slide-container 없음'); return; }
@@ -32,9 +32,9 @@ const SlideEngine = (() => {
     // 테마 적용
     if (config.theme) document.body.dataset.theme = config.theme;
 
-    // 스케일 조정
-    _applyScale();
-    window.addEventListener('resize', _applyScale);
+    // 스케일 조정 (1920x1080 고정 원칙으로 비활성화)
+    // _applyScale();
+    // window.addEventListener('resize', _applyScale);
 
     // 슬라이드 렌더링
     _renderAll();
@@ -48,20 +48,14 @@ const SlideEngine = (() => {
     console.log(`[SlideEngine] ${_slides.length}개 슬라이드 준비 완료`);
   }
 
-  /* ── CSS Scale (1920×1080 → 현재 창 크기) ── */
+  /* ── CSS Scale (1920×1080 고정) ── */
   function _applyScale() {
+    // scale 사용 금지 원칙에 따라 동작 제거
     if (!_container) return;
-    const scaleX = window.innerWidth  / 1920;
-    const scaleY = window.innerHeight / 1080;
-    const scale  = Math.min(scaleX, scaleY);
-    // transform-origin: top left 기준으로 정확한 중앙 배치
-    _container.style.transformOrigin = 'top left';
-    _container.style.transform = `scale(${scale})`;
-    const offsetX = (window.innerWidth  - 1920 * scale) / 2;
-    const offsetY = (window.innerHeight - 1080 * scale) / 2;
-    _container.style.left = `${offsetX}px`;
-    _container.style.top  = `${offsetY}px`;
-    _container.style.position = 'absolute';
+    _container.style.position = 'relative';
+    _container.style.transform = 'none';
+    _container.style.left = '0';
+    _container.style.top = '0';
   }
 
   /* ── 전체 슬라이드 DOM 렌더링 ── */
@@ -77,9 +71,9 @@ const SlideEngine = (() => {
   function _buildSlide(slide, idx) {
     const el = document.createElement('div');
     el.className = 'slide';
-    el.dataset.idx  = idx;
+    el.dataset.idx = idx;
     el.dataset.type = slide.type;
-    el.dataset.id   = slide.id || `slide-${idx}`;
+    el.dataset.id = slide.id || `slide-${idx}`;
 
     const renderer = RENDERERS[slide.type];
     if (renderer) {
@@ -101,7 +95,6 @@ const SlideEngine = (() => {
       const d = slide.data;
       return `
         <div class="slide-body" style="flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:32px;padding:100px 120px;">
-          ${d.eyebrow ? `<div class="slide-badge anim-seq" data-anim="animate-in">${d.eyebrow}</div>` : ''}
           <h1 class="text-display-1 anim-seq" data-anim="animate-in" style="margin-top:16px">${d.title}</h1>
           ${d.subtitle ? `<p class="text-body-large anim-seq" data-anim="animate-in" style="color:var(--text-secondary);max-width:1400px">${d.subtitle}</p>` : ''}
           ${d.date ? `<div class="text-caption anim-seq" data-anim="animate-in" style="margin-top:16px">${d.date}</div>` : ''}
@@ -113,13 +106,11 @@ const SlideEngine = (() => {
       const d = slide.data;
       return `
         <div class="slide-header">
-          ${d.label ? `<div class="slide-badge">${d.label}</div>` : '<div></div>'}
-        </div>
         <div class="slide-body" style="flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding-left:100px;padding-right:100px;">
           <div class="text-keyword" data-anim="animate-keyword" style="line-height:1.3;max-width:1600px">${d.keyword}</div>
           ${d.context ? `<p class="text-body-large anim-seq" style="color:var(--text-secondary);max-width:1200px">${d.context}</p>` : ''}
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 3. big-number ────────────────────────── */
@@ -128,10 +119,8 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body" style="flex-direction:column;justify-content:center;align-items:center;gap:20px;">
           <div class="text-big-number" data-anim="animate-number-pop" style="color:var(--text-accent)"
@@ -139,7 +128,7 @@ const SlideEngine = (() => {
           ${d.sublabel ? `<p class="text-body-large anim-seq" style="color:var(--text-secondary)">${d.sublabel}</p>` : ''}
           ${d.diff ? `<div class="text-headline-3 anim-seq" style="color:${d.diff > 0 ? 'var(--accent-green)' : 'var(--accent-red)'}">${Format.diff(d.diff)}</div>` : ''}
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 4. bar-h ─────────────────────────────── */
@@ -150,15 +139,13 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body">
           <div id="${chartId}" style="width:100%;height:100%;min-height:600px;"></div>
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 5. bar-v ─────────────────────────────── */
@@ -169,15 +156,13 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body">
           <div id="${chartId}" style="width:100%;height:100%;min-height:600px;"></div>
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 6. donut ─────────────────────────────── */
@@ -188,15 +173,13 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body">
           <div id="${chartId}" style="width:100%;height:100%;min-height:600px;"></div>
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 7. line ──────────────────────────────── */
@@ -207,15 +190,13 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body">
           <div id="${chartId}" style="width:100%;height:100%;min-height:600px;"></div>
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 8. versus ────────────────────────────── */
@@ -230,19 +211,17 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body" style="align-items:center;gap:0;padding:20px 60px 0;">
           <!-- A 후보 -->
           <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:40px;">
             ${a.image ? `<img src="${a.image}" style="width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid ${aColor};">` : `<div style="width:200px;height:200px;border-radius:50%;background:${aColor}22;border:4px solid ${aColor};display:flex;align-items:center;justify-content:center;font-size:80px;font-weight:800;color:${aColor}">${a.name[0]}</div>`}
             <div class="text-headline-2" style="color:${aColor}">${a.name}</div>
-            <div class="text-big-number-sm ${winner==='a'?'animate-number-pop':''}" style="color:${aColor}">${a.value}${d.unit||'%'}</div>
+            <div class="text-big-number-sm ${winner === 'a' ? 'animate-number-pop' : ''}" style="color:${aColor}">${a.value}${d.unit || '%'}</div>
             ${a.sub ? `<div class="text-body" style="color:var(--text-secondary)">${a.sub}</div>` : ''}
-            ${winner==='a' ? `<div class="slide-badge" style="background:${aColor}22;border-color:${aColor};color:${aColor}">▲ 우위</div>` : ''}
+            ${winner === 'a' ? `<div class="slide-badge" style="background:${aColor}22;border-color:${aColor};color:${aColor}">▲ 우위</div>` : ''}
           </div>
           <!-- VS 구분선 -->
           <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0;width:120px;">
@@ -254,12 +233,12 @@ const SlideEngine = (() => {
           <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding:40px;">
             ${b.image ? `<img src="${b.image}" style="width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid ${bColor};">` : `<div style="width:200px;height:200px;border-radius:50%;background:${bColor}22;border:4px solid ${bColor};display:flex;align-items:center;justify-content:center;font-size:80px;font-weight:800;color:${bColor}">${b.name[0]}</div>`}
             <div class="text-headline-2" style="color:${bColor}">${b.name}</div>
-            <div class="text-big-number-sm ${winner==='b'?'animate-number-pop':''}" style="color:${bColor}">${b.value}${d.unit||'%'}</div>
+            <div class="text-big-number-sm ${winner === 'b' ? 'animate-number-pop' : ''}" style="color:${bColor}">${b.value}${d.unit || '%'}</div>
             ${b.sub ? `<div class="text-body" style="color:var(--text-secondary)">${b.sub}</div>` : ''}
-            ${winner==='b' ? `<div class="slide-badge" style="background:${bColor}22;border-color:${bColor};color:${bColor}">▲ 우위</div>` : ''}
+            ${winner === 'b' ? `<div class="slide-badge" style="background:${bColor}22;border-color:${bColor};color:${bColor}">▲ 우위</div>` : ''}
           </div>
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 9. cross-tab ─────────────────────────── */
@@ -270,15 +249,13 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body">
           <div id="${chartId}" style="width:100%;height:100%;min-height:600px;"></div>
         </div>
-        ${d.source ? `<div class="slide-footer"><span class="slide-source-text">${d.source}</span></div>` : ''}`;
+        </div>`;
     },
 
     /* 10. multi-compare ────────────────────── */
@@ -293,10 +270,8 @@ const SlideEngine = (() => {
       return `
         <div class="slide-header">
           <div class="slide-title-bar">
-            ${d.label ? `<div class="text-label">${d.label}</div>` : ''}
             <h2 class="text-headline-1">${d.title}</h2>
           </div>
-          ${d.badge ? `<div class="slide-badge">${d.badge}</div>` : ''}
         </div>
         <div class="slide-body" style="gap:2px;padding-top:16px;">
           <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
@@ -322,13 +297,13 @@ const SlideEngine = (() => {
           <h2 class="text-headline-1 anim-seq" style="text-align:center">${d.title || '조사 개요'}</h2>
           <div style="display:grid;grid-template-columns:repeat(${Math.min(rows.length, 2)},1fr);gap:32px;width:100%;max-width:1600px;padding:0 80px;">
             ${rows.map((row, i) => `
-              <div class="card-elevated anim-seq" style="animation-delay:${i*100}ms;padding:40px 48px;display:flex;flex-direction:column;gap:16px;">
-                ${row.org   ? `<div class="text-headline-2" style="color:var(--text-accent)">${row.org}</div>` : ''}
-                ${row.period? `<div class="text-body"><span style="color:var(--text-secondary)">조사 기간  </span>${row.period}</div>` : ''}
-                ${row.n     ? `<div class="text-body"><span style="color:var(--text-secondary)">표본 크기  </span>${Format.sampleSize(row.n)}</div>` : ''}
-                ${row.method? `<div class="text-body"><span style="color:var(--text-secondary)">조사 방법  </span>${row.method}</div>` : ''}
-                ${row.margin? `<div class="text-body"><span style="color:var(--text-secondary)">표본 오차  </span>${row.margin}</div>` : ''}
-                ${row.note  ? `<div class="text-caption" style="margin-top:8px">${row.note}</div>` : ''}
+              <div class="card-elevated anim-seq" style="animation-delay:${i * 100}ms;padding:40px 48px;display:flex;flex-direction:column;gap:16px;">
+                ${row.org ? `<div class="text-headline-2" style="color:var(--text-accent)">${row.org}</div>` : ''}
+                ${row.period ? `<div class="text-body"><span style="color:var(--text-secondary)">조사 기간  </span>${row.period}</div>` : ''}
+                ${row.n ? `<div class="text-body"><span style="color:var(--text-secondary)">표본 크기  </span>${Format.sampleSize(row.n)}</div>` : ''}
+                ${row.method ? `<div class="text-body"><span style="color:var(--text-secondary)">조사 방법  </span>${row.method}</div>` : ''}
+                ${row.margin ? `<div class="text-body"><span style="color:var(--text-secondary)">표본 오차  </span>${row.margin}</div>` : ''}
+                ${row.note ? `<div class="text-caption" style="margin-top:8px">${row.note}</div>` : ''}
               </div>`).join('')}
           </div>
           ${d.disclaimer ? `<p class="text-caption anim-seq" style="max-width:1400px;text-align:center;color:var(--text-muted)">${d.disclaimer}</p>` : ''}
@@ -398,7 +373,7 @@ const SlideEngine = (() => {
       _freezeIndicator?.classList.toggle('is-active', _frozen);
     },
 
-    getTotal()   { return _slides.length; },
+    getTotal() { return _slides.length; },
     getCurrent() { return _current; },
   };
 

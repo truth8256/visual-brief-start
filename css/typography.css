@@ -9,6 +9,7 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
+
 .text-display-2 {
   font-size: 72px;
   font-weight: 800;
@@ -18,49 +19,54 @@
 
 /* ── 헤드라인 ── */
 .text-headline-1 {
-  font-size: 56px;
+  font-size: 64px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
+
 .text-headline-2 {
-  font-size: 44px;
+  font-size: 56px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
+
 .text-headline-3 {
-  font-size: 36px;
+  font-size: 48px;
   font-weight: 600;
   line-height: 1.3;
 }
 
 /* ── 본문 ── */
 .text-body-large {
-  font-size: 32px;
+  font-size: 48px;
   font-weight: 400;
   line-height: 1.55;
 }
+
 .text-body {
-  font-size: 26px;
+  font-size: 40px;
   font-weight: 400;
   line-height: 1.6;
 }
+
 .text-body-small {
-  font-size: 22px;
+  font-size: 32px;
   font-weight: 400;
   line-height: 1.6;
 }
 
 /* ── 캡션 / 출처 ── */
 .text-caption {
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-secondary);
 }
+
 .text-label {
-  font-size: 18px;
+  font-size: 32px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.04em;
@@ -68,18 +74,19 @@
   color: var(--text-secondary);
 }
 
-/* ── 빅 넘버 (Roboto Mono) ── */
+/* ── 빅 넘버 ── */
 .text-big-number {
-  font-family: 'Roboto Mono', 'Pretendard Variable', monospace;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
   font-size: 180px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
+
 .text-big-number-sm {
-  font-family: 'Roboto Mono', monospace;
-  font-size: 120px;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 160px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -88,20 +95,39 @@
 
 /* ── 숫자 고정폭 (차트 레이블) ── */
 .text-mono {
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 /* ── 색상 유틸 ── */
-.text-primary   { color: var(--text-primary); }
-.text-secondary { color: var(--text-secondary); }
-.text-accent    { color: var(--text-accent); }
-.text-muted     { color: var(--text-muted); }
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-accent {
+  color: var(--text-accent);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
 
 /* ── 정렬 ── */
-.text-center { text-align: center; }
-.text-left   { text-align: left; }
-.text-right  { text-align: right; }
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
 
 /* ── 키워드 강조 ── */
 .text-keyword {
@@ -120,5 +146,13 @@
   font-style: normal;
   color: var(--text-primary);
 }
-.text-quote::before { content: '"'; color: var(--text-accent); }
-.text-quote::after  { content: '"'; color: var(--text-accent); }
+
+.text-quote::before {
+  content: '"';
+  color: var(--text-accent);
+}
+
+.text-quote::after {
+  content: '"';
+  color: var(--text-accent);
+}
