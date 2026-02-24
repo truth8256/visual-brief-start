@@ -23,7 +23,7 @@ const BarChart = (() => {
 
     const option = {
       ...ChartUtils.ANIMATION_DEFAULTS,
-      animationDelay: idx => idx * 150,
+      animationDelay: idx => idx * 100, // 통통 튀는 간격을 줄여 속도감을 높임
 
       grid: { top: 40, right: 260, bottom: 40, left: 340 },
 
@@ -98,6 +98,7 @@ const BarChart = (() => {
 
     const option = {
       ...ChartUtils.ANIMATION_DEFAULTS,
+      animationDelay: idx => idx * 100, // 세로형도 동일하게 간격 최소화
 
       grid: { top: 80, right: 80, bottom: 100, left: 80 },
 

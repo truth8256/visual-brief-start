@@ -24,7 +24,7 @@ const StackChart = (() => {
 
     const validSeries = ChartUtils.validateData(data.series || [], 3);
     const seriesList = validSeries.map((s, i) => {
-      const color = s.color || ColorMap.VIZ_PALETTE[i % ColorMap.VIZ_PALETTE.length];
+      const color = s.color || ColorMap.get(s.name, i);
       return {
         name: s.name,
         type: 'bar',
@@ -73,8 +73,7 @@ const StackChart = (() => {
     };
 
     const option = {
-      ...ChartUtils.ANIMATION_DEFAULTS,
-      animationDuration: 1000,
+      animation: false, // 사용자 요청에 따라 막대/라인 외 차트는 애니메이션 제거
 
       tooltip: {
         trigger: 'axis',
@@ -96,7 +95,8 @@ const StackChart = (() => {
       },
 
       legend: {
-        bottom: 0,
+        top: 0,
+        right: 80,
         icon: 'circle',
         itemWidth: 12,
         itemHeight: 12,
@@ -105,8 +105,8 @@ const StackChart = (() => {
       },
 
       grid: isHorizontal
-        ? { top: 40, right: 80, bottom: 80, left: 280 }
-        : { top: 60, right: 80, bottom: 100, left: 100 },
+        ? { top: 80, right: 80, bottom: 40, left: 280 }
+        : { top: 120, right: 80, bottom: 60, left: 100 },
 
       xAxis: isHorizontal ? valueAxis : { ...categoryAxis, axisTick: { show: false } },
       yAxis: isHorizontal ? { ...categoryAxis, inverse: true } : valueAxis,

@@ -18,9 +18,9 @@ const LineChart = (() => {
     const chart = ChartUtils.init(containerId);
     const unit = data.unit || '%';
 
-    const validSeries = ChartUtils.validateData(data.series || [], 3);
+    const validSeries = ChartUtils.validateData(data.series || [], 5);
     const seriesList = validSeries.map((s, i) => {
-      const color = s.color || ColorMap.VIZ_PALETTE[i % ColorMap.VIZ_PALETTE.length];
+      const color = s.color || ColorMap.get(s.name, i);
       return {
         name: s.name,
         type: 'line',
@@ -41,8 +41,9 @@ const LineChart = (() => {
 
     const option = {
       animation: true,
-      animationDuration: 900,
-      animationEasing: 'cubicOut',
+      animationDuration: 1200, // 2000ms 보다 담백하게
+      animationEasing: 'cubicOut', // 튀지 않고 안착
+      animationDelay: idx => idx * 200, // 데이터 포인트별 등장 간격 소폭 축소
 
       tooltip: {
         trigger: 'axis',
@@ -67,7 +68,8 @@ const LineChart = (() => {
       },
 
       legend: {
-        bottom: 0,
+        top: 0,
+        right: 80,
         icon: 'circle',
         itemWidth: 12,
         itemHeight: 12,
@@ -75,7 +77,7 @@ const LineChart = (() => {
         textStyle: { color: '#111827', fontSize: 32, fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif" },
       },
 
-      grid: { top: 60, right: 80, bottom: 160, left: 100 },
+      grid: { top: 120, right: 80, bottom: 60, left: 100 },
 
       xAxis: {
         type: 'category',

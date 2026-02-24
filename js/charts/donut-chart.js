@@ -32,10 +32,7 @@ const DonutChart = (() => {
     }));
 
     const option = {
-      ...ChartUtils.ANIMATION_DEFAULTS,
-      animationDuration: 1000,
-      animationEasing: 'cubicOut',
-      animationDelay: 0,
+      animation: false, // 사용자 요청에 따라 막대/라인 외 차트는 애니메이션 제거
 
       tooltip: ChartUtils.tooltipOption(
         params => `${params.name}<br/><b>${params.value.toFixed(1)}${unit}</b> (${params.percent?.toFixed(1)}%)`
@@ -68,33 +65,25 @@ const DonutChart = (() => {
         },
       },
 
-      graphic: [
-        {
-          type: 'text',
-          left: 'center',
-          top: '42%',
-          style: {
-            text: centerLabel,
-            textAlign: 'center',
-            fill: '#111827',
-            fontSize: 72,
-            fontWeight: '700',
-            fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
-          },
+      title: {
+        text: centerLabel,
+        subtext: centerSub,
+        left: '38%',        // 도넛 차트 원형 중점과 완전 일치시킴
+        top: 'center',      // 세로축도 정중앙 고정
+        textAlign: 'center',
+        itemGap: 16,
+        textStyle: {
+          color: '#111827',
+          fontSize: 72,
+          fontWeight: '700',
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
         },
-        {
-          type: 'text',
-          left: 'center',
-          top: '58%',
-          style: {
-            text: centerSub,
-            textAlign: 'center',
-            fill: '#6b7280',
-            fontSize: 32,
-            fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
-          },
+        subtextStyle: {
+          color: '#6b7280',
+          fontSize: 32,
+          fontFamily: "'Pretendard Variable', 'Pretendard', sans-serif",
         },
-      ],
+      },
 
       series: [{
         type: 'pie',

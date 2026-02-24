@@ -19,21 +19,24 @@
 
 /* ── 헤드라인 ── */
 .text-headline-1 {
-  font-size: 64px;
+  font-size: 72px;
+  /* 64 -> 72px 상향 */
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 
 .text-headline-2 {
-  font-size: 56px;
+  font-size: 64px;
+  /* 56 -> 64px 상향 */
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
 .text-headline-3 {
-  font-size: 48px;
+  font-size: 56px;
+  /* 48 -> 56px 상향 */
   font-weight: 600;
   line-height: 1.3;
 }

@@ -30,8 +30,9 @@ const ChartUtils = (() => {
   function validateData(arr, limit) {
     if (!Array.isArray(arr)) return arr;
     if (arr.length > limit) {
-      console.warn(`[ChartUtils] 차트 데이터 렌더링 초과 제한: 최대 ${limit}개까지만 허용되며 초과분은 무시됩니다. (입력: ${arr.length}개)`);
-      return arr.slice(0, limit);
+      console.warn(`[ChartUtils] 권장 차트 개수 초과: 최적의 방송 가독성을 위해 가급적 ${limit}개 이하 구성을 권장합니다. (입력: ${arr.length}개)`);
+      // 강제로 자르지 않고 원본 데이터를 그대로 렌더링하도록 반환
+      return arr;
     }
     return arr;
   }
@@ -61,6 +62,22 @@ const ChartUtils = (() => {
   function disposeAll() {
     registry.forEach(chart => { if (!chart.isDisposed()) chart.dispose(); });
     registry.clear();
+  }
+
+  /**
+   * 슬라이드 전환 시 대상 컨테이너 내부 차트 애니메이션 재재생 (Replay)
+   */
+  function replay(container) {
+    if (!container) return;
+    const charts = container.querySelectorAll('[id^="chart-"]');
+    charts.forEach(el => {
+      if (registry.has(el)) {
+        const chart = registry.get(el);
+        const option = chart.getOption();
+        chart.clear(); // 데이터 지우고 강제 초기화
+        chart.setOption(option); // 속성 재주입을 통한 애니메이션 트리거
+      }
+    });
   }
 
   /* ── 공통 텍스트 스타일 ── */
@@ -100,12 +117,12 @@ const ChartUtils = (() => {
     };
   }
 
-  /* ── 애니메이션 기본값 ── */
+  /* ── 애니메이션 (점잖고 매끄러운 모션) ── */
   const ANIMATION_DEFAULTS = {
     animation: true,
-    animationDuration: 900,
-    animationEasing: 'cubicOut',
-    animationDelay: idx => idx * 120,
+    animationDuration: 1000, // 1400 -> 1000 (너무 느리지 않게)
+    animationEasing: 'cubicOut', // elasticOut 특유의 바운스 제거, 부드럽게 감속
+    animationDelay: idx => idx * 100, // 순차 딜레이 간격 축소
   };
 
   /* ── 출처 워터마크 (차트 하단) ── */
@@ -127,7 +144,7 @@ const ChartUtils = (() => {
   }
 
   return {
-    init, resizeAll, dispose, disposeAll, validateData,
+    init, resizeAll, dispose, disposeAll, validateData, replay,
     TEXT_STYLE, LABEL_STYLE, TITLE_STYLE,
     gridOption, tooltipOption, ANIMATION_DEFAULTS, sourceGraphic,
   };

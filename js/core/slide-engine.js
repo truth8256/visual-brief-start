@@ -221,7 +221,7 @@ const SlideEngine = (() => {
             <div class="text-headline-2" style="color:${aColor}">${a.name}</div>
             <div class="text-big-number-sm ${winner === 'a' ? 'animate-number-pop' : ''}" style="color:${aColor}">${a.value}${d.unit || '%'}</div>
             ${a.sub ? `<div class="text-body" style="color:var(--text-secondary)">${a.sub}</div>` : ''}
-            ${winner === 'a' ? `<div class="slide-badge" style="background:${aColor}22;border-color:${aColor};color:${aColor}">▲ 우위</div>` : ''}
+            ${winner === 'a' ? `<div class="slide-badge" style="background:${aColor}22;border-color:${aColor};color:${aColor}">▲ 오차범위 내 우위</div>` : (winner ? `<div class="slide-badge" style="visibility:hidden">▲ 투명멘트</div>` : '')}
           </div>
           <!-- VS 구분선 -->
           <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0;width:120px;">
@@ -235,7 +235,7 @@ const SlideEngine = (() => {
             <div class="text-headline-2" style="color:${bColor}">${b.name}</div>
             <div class="text-big-number-sm ${winner === 'b' ? 'animate-number-pop' : ''}" style="color:${bColor}">${b.value}${d.unit || '%'}</div>
             ${b.sub ? `<div class="text-body" style="color:var(--text-secondary)">${b.sub}</div>` : ''}
-            ${winner === 'b' ? `<div class="slide-badge" style="background:${bColor}22;border-color:${bColor};color:${bColor}">▲ 우위</div>` : ''}
+            ${winner === 'b' ? `<div class="slide-badge" style="background:${bColor}22;border-color:${bColor};color:${bColor}">▲ 우위</div>` : (winner ? `<div class="slide-badge" style="visibility:hidden">▲ 우위</div>` : '')}
           </div>
         </div>
         </div>`;
@@ -337,6 +337,7 @@ const SlideEngine = (() => {
     setTimeout(() => {
       if (window.AnimUtils) AnimUtils.runSlideAnimations(target);
       ChartUtils.resizeAll();
+      if (window.ChartUtils && ChartUtils.replay) ChartUtils.replay(target); // 차트 애니메이션 다시 그려주기
     }, 50);
 
     _updateHUD();
@@ -362,6 +363,7 @@ const SlideEngine = (() => {
       el?.classList.add('is-active');
       if (window.AnimUtils) AnimUtils.runSlideAnimations(el);
       ChartUtils.resizeAll();
+      if (window.ChartUtils && ChartUtils.replay) ChartUtils.replay(el); // 강제 새로고침 리플레이 시 차트 연동
     },
 
     toggleBlackout() {
